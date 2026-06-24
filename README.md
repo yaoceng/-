@@ -25,31 +25,50 @@
 论文/
 ├── main.tex              ← 论文主文件（从这里开始写）
 ├── build.bat             ← 一键编译脚本
-├── restore.ps1           ← 恢复干净模板脚本
+├── restore.ps1           ← 恢复干净模板脚本（备选方案）
 ├── .gitignore            ← 排除编译产物
 ├── README.md             ← 本文件
+├── .git/                 ← Git 仓库（隐藏）
 ├── _template/            ← 干净模板备份（请勿修改）
 │   └── main.tex
 ├── images/               ← 图片目录
 │   └── example-image.tex ← TikZ 绘图示例（可选参考）
 └── .vscode/
     ├── settings.json     ← LaTeX Workshop 配置
-    └── tasks.json        ← VS Code 构建任务
+    └── tasks.json        ─ VS Code 构建任务
 ```
 
-## 开始新论文（恢复干净模板）
+## 版本控制（Git）
 
-写完一篇论文后，运行以下命令恢复空白模板：
+本模板已初始化 Git 仓库并提交了干净模板的初始快照。
+
+### 常用命令
+
+| 场景 | 命令 |
+|------|------|
+| **开始新论文** | `git checkout .` — 丢弃所有修改，回到初始模板 |
+| **保存当前进度** | `git add -A && git commit -m "写了某节"` |
+| **查看修改记录** | `git log --oneline` |
+| **查看改了什么** | `git diff` |
+
+### 开始新论文
+
+写完一篇论文后，想写下一篇时：
+
+```powershell
+git checkout .         # 丢弃所有修改，回到初始模板
+git clean -fd          # 删除 untracked 文件（如旧图片）
+```
+
+或对 Copilot 说 **"恢复干净模板"**，我会帮你执行。
+
+### 备选方案（无 Git 时）
 
 ```powershell
 .\restore.ps1
 ```
 
-或者对 Copilot 说"恢复干净模板"，我会帮你执行。
-
-**脚本做了什么：**
-- 将 `main.tex` 恢复为空白模板（从 `_template/main.tex` 复制）
-- 清理上次编译的产物（aux、log、pdf 等）
+从 `_template/main.tex` 恢复空白模板并清理编译产物。
 
 ## 模板功能
 
@@ -65,7 +84,7 @@
 
 ## 写新论文的步骤
 
-1. 运行 `.\restore.ps1` 或 `Clean LaTeX Aux Files` 任务清理上次残留
+1. 运行 `git checkout .` 或 `.\restore.ps1` 清理上次残留
 2. 修改 `main.tex` 中的标题、摘要、关键词、章节内容、参考文献
 3. 将论文用到的图片放入 `images/` 目录
 4. 编译并检查 PDF 输出
