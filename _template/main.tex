@@ -1,0 +1,164 @@
+% ============================================================
+%  中文 LaTeX 论文通用模板
+%  使用方法：直接修改本文档中的 TODO 占位内容即可开始新论文
+%  编译：运行构建任务 "Build LaTeX PDF" 或双击 build.bat
+% ============================================================
+
+\documentclass[a4paper,12pt]{article}
+
+% ---------- 基础宏包 ----------
+\usepackage[UTF8]{ctex}                 % 中文支持
+\usepackage{amsmath,amssymb,amsthm}     % 数学环境
+\usepackage{graphicx}                   % 插图
+\usepackage{fancyhdr}                   % 页眉页脚
+\usepackage{geometry}                   % 页面边距
+\usepackage{setspace}                   % 行距
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue]{hyperref}  % 超链接
+
+% ---------- 定理/定义环境（按需增删）----------
+\theoremstyle{definition}
+\newtheorem{definition}{定义}[section]
+\theoremstyle{plain}
+\newtheorem{theorem}{定理}[section]
+% \newtheorem{lemma}{引理}[section]
+% \newtheorem{proposition}{命题}[section]
+
+% ---------- 页面设置 ----------
+\geometry{left=2.5cm,right=2.5cm,top=2.6cm,bottom=2.6cm}
+\setlength{\headheight}{15pt}
+\setstretch{1.5}
+
+% ---------- 页眉页脚 ----------
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{论文标题（简短版）}              % TODO: 替换为你的论文标题
+\cfoot{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% ---------- 章节编号格式 ----------
+\renewcommand{\thesection}{\chinese{section}、}
+\renewcommand{\thesubsection}{（\chinese{subsection}）}
+
+% ---------- 标题 ----------
+\title{
+{\zihao{2}\bfseries 在此输入论文主标题\par}
+\vspace{0.8em}
+{\zihao{-3}——在此输入副标题（可选）——}
+}
+\author{}                               % TODO: 填写作者
+\date{}                                 % TODO: 填写日期，留空则不显示
+
+\begin{document}
+
+\maketitle
+\vspace{-2.5em}
+
+% ---------- 摘要 ----------
+\renewcommand{\abstractname}{\centering\zihao{4}\textbf{摘\quad 要}}
+\begin{abstract}
+% TODO: 在此撰写摘要，约 200--400 字
+在此处撰写论文摘要。摘要应简明扼要地概括研究背景、目的、方法、主要结果和结论。
+\end{abstract}
+
+\vspace{0.5em}
+\noindent\textbf{关键词：}关键词1；关键词2；关键词3；关键词4
+
+% ---------- 目录 ----------
+\tableofcontents
+\newpage
+
+% ============================================================
+%  正文
+% ============================================================
+
+\section{引言}
+% TODO: 撰写引言
+
+引言部分应包括：研究背景与意义、国内外研究现状、存在的问题或不足、本文的主要工作与结构安排。
+
+\section{主体章节}
+% TODO: 根据论文内容添加或修改章节标题
+
+\subsection{第一小节}
+
+在此撰写正文内容。以下是常用元素的示例：
+
+\begin{itemize}
+    \item 无序列表项
+    \item 无序列表项
+\end{itemize}
+
+\begin{enumerate}
+    \item 有序列表项
+    \item 有序列表项
+\end{enumerate}
+
+% 数学公式
+\begin{equation}
+    E = mc^2
+    \label{eq:sample}
+\end{equation}
+
+式~\eqref{eq:sample} 展示了质能关系。行内公式如 $a^2 + b^2 = c^2$。
+
+% 定理环境示例
+\begin{definition}[定义名称]
+    在此给出定义内容。
+\end{definition}
+
+\begin{theorem}[定理名称]
+    在此给出定理内容。
+\end{theorem}
+
+% 图片示例
+\begin{figure}[htbp]
+    \centering
+    % TODO: 将图片放入 images/ 目录后取消注释下行
+    % \includegraphics[width=0.7\linewidth]{images/your-image.png}
+    \fbox{\parbox{0.5\linewidth}{\centering
+    图片占位：将图片放入 \texttt{images/} 目录，\\
+    然后用 \texttt{\textbackslash includegraphics} 引用。}}
+    \caption{图片标题}
+    \label{fig:sample}
+\end{figure}
+
+% 表格示例
+\begin{table}[htbp]
+    \centering
+    \caption{表格标题}
+    \label{tab:sample}
+    \begin{tabular}{c|c|c}
+        \hline
+        列1 & 列2 & 列3 \\
+        \hline
+        数据 & 数据 & 数据 \\
+        数据 & 数据 & 数据 \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\section{结论}
+% TODO: 撰写结论
+
+总结论文的主要发现、贡献与局限性，展望未来工作方向。
+
+% ============================================================
+%  参考文献
+% ============================================================
+
+\begin{thebibliography}{99}
+
+% TODO: 替换为你的参考文献
+% 格式示例：
+% \bibitem{key}
+% 作者，\textit{书名/文章名}，出版社/期刊，地点，年份。
+
+\bibitem{example1}
+示例作者，\textit{示例书名}，示例出版社，北京，2024。
+
+\bibitem{example2}
+示例作者，示例文章标题，\textit{示例期刊}，2024, 12(3): 100--120。
+
+\end{thebibliography}
+
+\end{document}

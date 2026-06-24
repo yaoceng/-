@@ -1,0 +1,11 @@
+# LaTeX 编译产物
+*.aux
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+
+# 生成的 PDF（每次编译重新生成）
+main.pdf
