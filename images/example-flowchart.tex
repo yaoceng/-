@@ -1,0 +1,32 @@
+% ============================================================
+%  示例：流程图 / 方法框架图
+%  编译：xelatex example-flowchart.tex → example-flowchart.pdf
+%  引用：\includegraphics[width=\linewidth]{images/example-flowchart.pdf}
+% ============================================================
+\documentclass[tikz,border=5pt]{standalone}
+\usetikzlibrary{arrows.meta,shapes.geometric,positioning}
+
+\begin{document}
+\begin{tikzpicture}[
+  node distance=1.5cm and 2.5cm,
+  box/.style={rectangle,draw,rounded corners=3pt,minimum width=3cm,minimum height=1cm,align=center,fill=#1!15},
+  arrow/.style={->,>=Stealth,thick}
+]
+  % 节点
+  \node[box=blue] (input) {输入数据};
+  \node[box=green,right=of input] (preprocess) {数据预处理\\（归一化/增强）};
+  \node[box=orange,right=of preprocess] (model) {模型训练\\（本文方法）};
+  \node[box=red,below=of model] (eval) {性能评估\\（准确率/F1/耗时）};
+  \node[box=purple,left=of eval] (output) {输出结果\\（预测/分类）};
+
+  % 箭头
+  \draw[arrow] (input) -- (preprocess);
+  \draw[arrow] (preprocess) -- (model);
+  \draw[arrow] (model) -- (eval);
+  \draw[arrow] (eval) -- (output);
+
+  % 反馈回路
+  \draw[arrow,dashed,gray] (eval.south) --
+    ++(0,-0.8) -| (model.south) node[pos=0.75,below] {调参反馈};
+\end{tikzpicture}
+\end{document}

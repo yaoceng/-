@@ -1,0 +1,45 @@
+% ============================================================
+%  示例：神经网络结构示意图
+%  编译：xelatex example-neural-net.tex → example-neural-net.pdf
+%  引用：\includegraphics[width=0.6\linewidth]{images/example-neural-net.pdf}
+% ============================================================
+\documentclass[tikz,border=3pt]{standalone}
+
+\begin{document}
+\begin{tikzpicture}[
+  neuron/.style={circle,draw,minimum size=0.8cm,fill=blue!20},
+  >=Stealth
+]
+  % 输入层 (3 个神经元)
+  \foreach \i in {1,2,3} {
+    \node[neuron] (I\i) at (0,-\i*1.5) {$x_\i$};
+  }
+  \node at (0,0.3) {输入层};
+
+  % 隐藏层 (4 个神经元)
+  \foreach \i in {1,2,3,4} {
+    \node[neuron,fill=green!20] (H\i) at (3,-\i*1.2+0.3) {};
+  }
+  \node at (3,0.3) {隐藏层};
+
+  % 输出层 (2 个神经元)
+  \foreach \i in {1,2} {
+    \node[neuron,fill=red!20] (O\i) at (6,-\i*1.5-0.3) {$y_\i$};
+  }
+  \node at (6,0.3) {输出层};
+
+  % 全连接（输入→隐藏）
+  \foreach \i in {1,2,3} {
+    \foreach \j in {1,2,3,4} {
+      \draw[->,gray!50,thin] (I\i) -- (H\j);
+    }
+  }
+
+  % 全连接（隐藏→输出）
+  \foreach \i in {1,2,3,4} {
+    \foreach \j in {1,2} {
+      \draw[->,gray!50,thin] (H\i) -- (O\j);
+    }
+  }
+\end{tikzpicture}
+\end{document}

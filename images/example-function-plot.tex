@@ -1,0 +1,32 @@
+% ============================================================
+%  示例：数学函数图像（函数曲线图）
+%  编译：xelatex example-function-plot.tex → example-function-plot.pdf
+%  引用：\includegraphics[width=0.7\linewidth]{images/example-function-plot.pdf}
+% ============================================================
+\documentclass[tikz,border=3pt]{standalone}
+\usepackage{amsmath}
+
+\begin{document}
+\begin{tikzpicture}[scale=1.2]
+  % 坐标轴
+  \draw[->] (-0.5,0) -- (6.5,0) node[below] {$x$};
+  \draw[->] (0,-1.5) -- (0,3.5) node[left] {$y$};
+
+  % 网格
+  \draw[gray!30,thin] (0,0) grid[step=1] (6,3);
+
+  % 刻度
+  \foreach \x in {1,2,...,6} \draw (\x,0.1) -- (\x,-0.1) node[below] {$\x$};
+  \foreach \y in {-1,1,2,3} \draw (0.1,\y) -- (-0.1,\y) node[left] {$\y$};
+
+  % 函数曲线 y = sin(x)*e^{-0.3x} + 1
+  \draw[blue,very thick,domain=0:6,samples=100]
+    plot (\x, {sin(3*\x r)*exp(-0.4*\x) + 1.2});
+
+  % 标签
+  \node[blue] at (4.5,2.2) {$y = \sin(3x)e^{-0.4x} + 1.2$};
+
+  % 原点
+  \node[below left] at (0,0) {$O$};
+\end{tikzpicture}
+\end{document}

@@ -21,6 +21,8 @@ Copilot 会按以下工作流处理：
 2. 生成完整的 `main.tex` 内容（包含中文环境、数学公式、图表等元素）
 3. 若主题明确就直接围绕主题写正文；若主题不明确则先给出默认论文框架
 
+本模板内置 **6 个 AI 协作 Skill**，覆盖论文写作全流程（详见下方 [AI 协作 Skill 套件](#ai-协作-skill-套件)）。
+
 **技术约束（已内建在模板中）：**
 
 - 中文排版使用 `ctex` 宏包，适合课程论文 / 学术论文版式
@@ -51,6 +53,15 @@ Copilot 会按以下工作流处理：
 ├── .git/                 ← Git 仓库（隐藏）
 ├── _template/            ← 干净模板备份（请勿修改）
 │   └── main.tex
+├── .github/
+│   └── copilot/
+│       └── skills/       ← AI 协作 Skill 套件（6 个）
+│           ├── paper-planner/       ← 大纲规划
+│           ├── lit-review-helper/   ← 文献综述
+│           ├── section-writer/      ← 逐节写作
+│           ├── bib-curator/         ← 参考文献管理
+│           ├── latex-review/        ← 论文审查
+│           └── pre-submit-guard/    ← 投稿前检查
 ├── images/               ← 图片目录
 │   └── example-image.tex ← TikZ 绘图示例（可选参考）
 └── .vscode/
@@ -112,14 +123,77 @@ git clean -fd          # 删除 untracked 文件（如旧图片）
 
 ## 图片使用
 
-```latex
-% 放入 images/ 目录后引用
-\includegraphics[width=0.7\linewidth]{images/your-image.png}
+### 引用外部图片
 
-% 支持 PNG、JPG、PDF 等格式
+将 PNG、JPG、PDF 图片放入 `images/` 目录后引用：
+
+```latex
+% 单张图片
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.7\linewidth]{images/your-image.png}
+  \caption{图片标题}
+  \label{fig:your-label}
+\end{figure}
+
+% 并排两张图片
+\begin{figure}[htbp]
+  \centering
+  \begin{minipage}{0.48\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{images/fig-a.pdf}
+    \caption{子图 A}
+  \end{minipage}
+  \hfill
+  \begin{minipage}{0.48\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{images/fig-b.pdf}
+    \caption{子图 B}
+  \end{minipage}
+\end{figure}
 ```
 
-`images/example-image.tex` 是一个 TikZ 绘图示例，可作为参考或用 `\input` 引入。
+### 使用 TikZ 绘制矢量图（推荐）
+
+`images/` 目录提供了 4 个可直接编译的 TikZ 示例：
+
+| 文件 | 类型 | 适用场景 |
+|------|------|----------|
+| `example-function-plot.tex` | 函数曲线图 | 展示数学函数、衰减曲线、信号波形 |
+| `example-bar-chart.tex` | 对比柱状图 | 实验对比、算法性能比较 |
+| `example-flowchart.tex` | 方法流程图 | 算法流程、系统架构、实验步骤 |
+| `example-neural-net.tex` | 网络结构图 | 神经网络、模型架构示意 |
+
+**编译 TikZ 图为 PDF：**
+
+```powershell
+cd images
+xelatex example-function-plot.tex   # 生成 example-function-plot.pdf
+xelatex example-bar-chart.tex
+xelatex example-flowchart.tex
+xelatex example-neural-net.tex
+```
+
+编译后在 `main.tex` 中引用：
+
+```latex
+\includegraphics[width=0.7\linewidth]{images/example-function-plot.pdf}
+```
+
+**修改 TikZ 图：** 编辑 `.tex` 文件中的颜色、数据、标签等，重新编译即可更新 PDF。
+
+**直接嵌入正文（无需单独编译）：** 在 `main.tex` 导言区添加 `\usepackage{tikz}`，然后将 `\begin{tikzpicture}...\end{tikzpicture}` 代码直接放入 `figure` 环境中。
+
+### 图片格式建议
+
+| 格式 | 适用场景 | 特点 |
+|------|----------|------|
+| **PDF** | TikZ 导出、矢量图表 | 矢量无损，推荐首选 |
+| **PNG** | 截图、渲染结果 | 无损压缩，适合位图 |
+| **JPG** | 照片、自然图像 | 有损压缩，文件小 |
+| **SVG** | 需先转 PDF | LaTeX 不直接支持 |
+
+> **提示**：论文插图优先使用矢量格式（PDF/TikZ），避免放大后模糊。位图分辨率建议 ≥ 300 dpi。
 
 ## 自定义
 
@@ -134,6 +208,76 @@ git clean -fd          # 删除 untracked 文件（如旧图片）
 - 首次编译若缺少宏包，MiKTeX 会提示自动安装
 - PDF 查看器已设为外部打开，避免 VS Code 内置 PDF 视图锁定文件
 
-## 论文查错
+## AI 协作 Skill 套件
 
-可使用 `latex-review` 技能对完成的论文进行学术性错误和排版问题审查。在 Copilot Chat 中输入"检查论文"即可触发。
+本模板内置 6 个 VS Code Copilot Skill（`.github/copilot/skills/`），覆盖论文写作全流程。在 Copilot Chat 中输入触发词即可调用，无需额外安装。
+
+```mermaid
+graph LR
+    A["📐 paper-planner<br/>大纲规划"] --> B["📚 lit-review-helper<br/>文献综述"]
+    B --> C["✍️ section-writer<br/>逐节写作"]
+    C --> D["🔍 latex-review<br/>审查排版"]
+    D --> E["🛡️ pre-submit-guard<br/>投稿前检查"]
+    F["📎 bib-curator<br/>文献管理"] -.-> B
+    F -.-> C
+    F -.-> E
+```
+
+### 📐 paper-planner — 论文大纲与论证结构规划
+
+| 项目 | 说明 |
+|------|------|
+| **触发词** | 规划论文、论文大纲、章节结构、论证结构、研究框架、帮我规划 |
+| **功能** | 根据主题生成多级章节大纲、检查论证链完整性（循环论证/跳跃推理/缺失章节）、输出可填入 `main.tex` 的 `\section{}` 骨架 |
+| **示例** | "帮我规划一篇关于深度学习图像分割的论文结构" |
+
+### 📚 lit-review-helper — 文献检索与综述撰写
+
+| 项目 | 说明 |
+|------|------|
+| **触发词** | 文献综述、找文献、literature review、文献检索、综述框架、相关研究 |
+| **功能** | 多源检索策略指导（arXiv/CNKI/Semantic Scholar）、文献按方法/时间线聚类、生成综述骨架、检查是否有遗漏方向 |
+| **示例** | "帮我找 Transformer 在时间序列预测方向的文献，梳理成综述" |
+
+### ✍️ section-writer — 逐节学术写作助手
+
+| 项目 | 说明 |
+|------|------|
+| **触发词** | 写这一节、展开段落、润色这段、写摘要、改写这段、学术润色 |
+| **功能** | 要点→段落展开、段落润色（口语→学术）、中英文摘要编写/翻译、章节过渡句生成 |
+| **示例** | "帮我把引言这段润色得更学术一些" |
+
+### 📎 bib-curator — 参考文献策展与管理
+
+| 项目 | 说明 |
+|------|------|
+| **触发词** | 参考文献、引用格式、bib、文献条目、GB/T 7714、补全文献、检查引用 |
+| **功能** | DOI/arXiv ID → GB/T 7714 条目、交叉比对幽灵引用与孤立条目、格式校验（标点/字段完整性）、生成 `.bib` 文件 |
+| **示例** | "帮我把 10.1038/nature12373 转成 GB/T 7714 参考文献格式" |
+
+### 🔍 latex-review — LaTeX 论文审查与交付
+
+| 项目 | 说明 |
+|------|------|
+| **触发词** | 检查论文、审查论文、论文查错、LaTeX 审查、review paper |
+| **功能** | 学术性错误排查（逻辑漏洞/循环论证）、排版格式检查（编译错误/标点/图片路径）、改进建议、审查后修改并交付 PDF |
+| **示例** | "帮我全面检查一下这篇论文" |
+
+### 🛡️ pre-submit-guard — 投稿前合规检查
+
+| 项目 | 说明 |
+|------|------|
+| **触发词** | 投稿检查、提交前检查、格式检查、submission check、最终检查、合规检查 |
+| **功能** | 编译验证（Error/Warning 解析）、格式合规（页数/行距/标题编号）、引用完整性、图表路径检查，**只检查不修改** |
+| **示例** | "投稿前帮我跑一次完整检查" |
+
+### 典型协作流程
+
+```
+1. 说"帮我规划一篇关于 XXX 的论文"     → paper-planner 生成章节骨架
+2. 说"帮我找这个方向的文献"            → lit-review-helper 检索 + 聚类
+3. 说"帮我把引言这一节展开写"           → section-writer 逐节成稿
+4. 说"帮我生成参考文献"                → bib-curator 格式化引用
+5. 说"帮我全面检查论文"                → latex-review 审查 + 修改
+6. 说"投稿前帮我跑一次检查"            → pre-submit-guard 最终把关
+```
