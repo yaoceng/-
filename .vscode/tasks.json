@@ -10,7 +10,7 @@
         "-ExecutionPolicy",
         "Bypass",
         "-Command",
-        "& C:/Users/lenovo/AppData/Local/Programs/MiKTeX/miktex/bin/x64/xelatex.exe -interaction=nonstopmode -synctex=1 -file-line-error main.tex; & C:/Users/lenovo/AppData/Local/Programs/MiKTeX/miktex/bin/x64/xelatex.exe -interaction=nonstopmode -synctex=1 -file-line-error main.tex; Start-Process -FilePath main.pdf"
+        "& xelatex -interaction=nonstopmode -synctex=1 -file-line-error main.tex; & xelatex -interaction=nonstopmode -synctex=1 -file-line-error main.tex; Start-Process -FilePath main.pdf"
       ],
       "group": {
         "kind": "build",

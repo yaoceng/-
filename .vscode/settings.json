@@ -11,7 +11,7 @@
   "latex-workshop.latex.tools": [
     {
       "name": "xelatex",
-      "command": "C:\\Users\\lenovo\\AppData\\Local\\Programs\\MiKTeX\\miktex\\bin\\x64\\xelatex.exe",
+      "command": "xelatex",
       "args": [
         "-interaction=nonstopmode",
         "-synctex=1",

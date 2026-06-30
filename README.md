@@ -39,7 +39,9 @@ Copilot 会按以下工作流处理：
 | 命令行 | 双击根目录的 `build.bat` |
 | 清理辅助文件 | `Ctrl+Shift+P` → `Tasks: Run Task` → `Clean LaTeX Aux Files` |
 
-编译引擎为 **XeLaTeX**（基于 MiKTeX），自动执行两次编译以生成目录和交叉引用。
+编译引擎为 **XeLaTeX**（基于 MiKTeX 或 TeX Live），自动执行两次编译以生成目录和交叉引用。
+
+> **前置要求**：使用前请确保已安装 MiKTeX 或 TeX Live，且 `xelatex` 已加入系统 PATH。可在命令行运行 `where xelatex` 验证。若未找到，`build.bat` 会自动提示并退出。
 
 ## 文件结构
 
@@ -90,6 +92,8 @@ Copilot 会按以下工作流处理：
 git checkout .         # 丢弃所有修改，回到初始模板
 git clean -fd          # 删除 untracked 文件（如旧图片）
 ```
+
+> **注意**：`git checkout .` 会同时回退 `.vscode/settings.json` 和 `.vscode/tasks.json` 中的编译配置。如果你修改了这些文件（例如调整了 LaTeX Workshop 设置），恢复后需要重新配置。
 
 或对 Copilot 说 **"恢复干净模板"**，我会帮你执行。
 

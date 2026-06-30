@@ -1,15 +1,20 @@
 @echo off
 setlocal
 
-set "MIKTEX_BIN=C:\Users\lenovo\AppData\Local\Programs\MiKTeX\miktex\bin\x64"
-set "PDFLATEX=%MIKTEX_BIN%\xelatex.exe"
-
 cd /d "%~dp0"
 
-"%PDFLATEX%" -interaction=nonstopmode -synctex=1 -file-line-error main.tex
+where xelatex >nul 2>&1
+if errorlevel 1 (
+    echo 错误：未找到 xelatex。
+    echo 请安装 MiKTeX 或 TeX Live，并确保 xelatex 已加入系统 PATH。
+    pause
+    exit /b 1
+)
+
+xelatex -interaction=nonstopmode -synctex=1 -file-line-error main.tex
 if errorlevel 1 goto :fail
 
-"%PDFLATEX%" -interaction=nonstopmode -synctex=1 -file-line-error main.tex
+xelatex -interaction=nonstopmode -synctex=1 -file-line-error main.tex
 if errorlevel 1 goto :fail
 
 start "" "%CD%\main.pdf"
